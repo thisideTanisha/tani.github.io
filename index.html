@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 20th Tatia Ji! 🚀🔥</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #0f172a, #1e293b);
+            color: #e2e8f0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+            transition: background 2s ease;
+        }
+        .night-mode {
+            background: linear-gradient(to bottom, #020617, #1e1b4b) !important;
+        }
+        .slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.2s ease;
+            pointer-events: none;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: all;
+        }
+        .motivational {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin: 20px;
+            color: #60a5fa;
+            text-shadow: 0 0 15px #60a5fa;
+        }
+        .curved-text {
+            font-size: 3.2em;
+            font-weight: 800;
+            color: #93c5fd;
+            margin: 20px 0;
+            text-shadow: 0 0 30px #3b82f6;
+            letter-spacing: 2px;
+        }
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(59,130,246,0.6);
+            margin: 15px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            transition: transform 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); }
+        
+        /* Lights Game */
+        .lights-game {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 30px;
+        }
+        .candle-btn {
+            font-size: 5em;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+        .candle-lit {
+            filter: brightness(1.5);
+            text-shadow: 0 0 40px #fbbf24;
+            transform: scale(1.2);
+        }
+        .cake { font-size: 8em; display: none; }
+        .cake.show { display: block; animation: bounce 1s infinite; }
+
+        /* Envelope */
+        .envelope-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .envelope {
+            background: #1e3a8a;
+            width: 300px;
+            height: 200px;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 100px;
+            background: #2563eb;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            z-index: 2;
+            transition: transform 1s ease;
+            transform-origin: top;
+        }
+        .envelope.open::before { transform: rotateX(180deg); }
+
+        /* FINAL LETTER PAGE */
+        .final-letter-page {
+            background-color: #fdf6e3;
+            color: #2d3436;
+            overflow-y: auto !important; /* Allow reading the whole letter */
+            padding: 60px 20px;
+            display: block; /* Overriding flex for natural scrolling */
+        }
+        .letter-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .letter-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.9em;
+            line-height: 1.6;
+            color: #2d3436;
+            margin-bottom: 50px;
+        }
+        .final-wish {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 2px dashed #b22222;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slider">
+        <div class="slide active">
+            <div class="motivational">Hey Tatia Ji! 🚀</div>
+            <div class="curved-text">Ready for your birthday surprise?</div>
+            <button class="btn" onclick="next()">Next →</button>
+        </div>
+
+        <div class="slide">
+            <div class="motivational">I've got something special...</div>
+            <div class="curved-text">Do you wanna see what I made?</div>
+            <div>
+                <button class="btn" onclick="show(3)">Yes! 🔥</button>
+                <button class="btn" style="background:#6366f1" onclick="show(2)">No</button>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="curved-text">Arre Tatia Ji... 😏</div>
+            <p style="font-size: 1.5rem;">Are you seriously gonna say no?<br> <i>Mene tumhare liye banaya hai babbu!</i></p>
+            <button class="btn" onclick="show(1)">Okay fine, show me!</button>
+        </div>
+
+        <div class="slide">
+            <div class="motivational">Here we go, My cutie💋! 🕯️</div>
+            <div class="curved-text">Have a look at it, Babbu!</div>
+            <button class="btn" onclick="next()">Let's Go! 🚀✨</button>
+        </div>
+
+        <div class="slide">
+            <div class="curved-text">Light Both Candles!</div>
+            <div class="lights-game">
+                <div class="candle-btn" id="candle0" onclick="lightCandle(0)">🕯️</div>
+                <div class="candle-btn" id="candle1" onclick="lightCandle(1)">🕯️</div>
+            </div>
+            <div class="cake" id="cake">🎂</div>
+        </div>
+
+        <div class="slide">
+            <div class="envelope-wrapper">
+                <div class="curved-text">A Message For You</div>
+                <div class="envelope" id="envelope"></div>
+                <button class="btn" onclick="openEnvelope()">Click to Open ✨</button>
+            </div>
+        </div>
+
+        <div class="slide final-letter-page">
+            <div class="letter-container">
+                <h1 style="color:#b22222; font-family: 'Poppins'; text-align: center;">HAPPY BIRTHDAY</h1>
+                <div class="letter-content">
+                    I only want you to be happy, and I am wishing you all the happiness in the world on this special day. Happiest birthday to my human diary, my best friend, my everything! 
+                    <br><br>
+                    Here is so much to say and express, but it's hard to pen it all down here.
+                    <br><br>
+                    When I was in my "I don't need a man" phase, you came into my life and turned everything upside down. Now I can't go ten minutes without you by my side.
+                    <br><br>
+                    We’ve created so many memories—through all the smiles, all the tears and every rollercoaster moment. And there are so many more to come!
+                    <br><br>
+                    I appreciate you for everything that you have done for me. You’ve created the safest place for me, and I’ll always be thankful to you for blessing me with you.
+                    <br><br>
+                    May your birthday be as bright and beautiful as you are, bringing you all the happiness and joy in the world. I am forever grateful for your presence in my life.
+                    <br><br>
+                    Wishing you the Happiest Birthday,<br>
+                    <strong>My Love</strong><br>
+                    ~ Forever yours 💕
+                </div>
+                
+                <div class="final-wish">
+                    <h2 style="font-size: 2.5em; color: #1e40af;">Happy 20th Birthday Tatia Ji! 🚀🔥</h2>
+                    <p style="font-size: 1.2em; color: #475569;">To the moon and beyond — this is YOUR year! 💙</p>
+                    <button class="btn" onclick="location.reload()">See it again? ❤️</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        let current = 0;
+        let candlesLit = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function show(n) {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[n].classList.add('active');
+            current = n;
+        }
+
+        function next() {
+            show(current + 1);
+        }
+
+        function lightCandle(index) {
+            const candle = document.getElementById('candle' + index);
+            if (!candle.classList.contains('candle-lit')) {
+                candle.classList.add('candle-lit');
+                candlesLit++;
+                confetti({ particleCount: 100, origin: { y: 0.7 } });
+                if (candlesLit === 2) {
+                    document.body.classList.add('night-mode');
+                    document.getElementById('cake').classList.add('show');
+                    setTimeout(next, 3000);
+                }
+            }
+        }
+
+        function openEnvelope() {
+            document.getElementById('envelope').classList.add('open');
+            confetti({ particleCount: 200, spread: 70 });
+            
+            // Start a continuous confetti rain for the finale
+            setTimeout(() => {
+                show(6);
+                var end = Date.now() + (15 * 1000); // 15 seconds of confetti
+                (function frame() {
+                    confetti({ particleCount: 2, angle: 60, spread: 55, origin: { x: 0 } });
+                    confetti({ particleCount: 2, angle: 120, spread: 55, origin: { x: 1 } });
+                    if (Date.now() < end) { requestAnimationFrame(frame); }
+                }());
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
